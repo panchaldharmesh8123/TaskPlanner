@@ -2,8 +2,16 @@ import { create } from 'zustand';
 import axios from 'axios';
 import { Task, CreateTaskDTO } from '../types/task';
 
+const getApiBaseUrl = () => {
+  try {
+    return (import.meta as any).env?.VITE_API_URL || 'http://localhost:5000/api';
+  } catch (e) {
+    return 'http://localhost:5000/api';
+  }
+};
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: getApiBaseUrl(),
   timeout: 10000,
 });
 

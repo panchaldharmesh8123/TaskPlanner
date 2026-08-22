@@ -8,3 +8,6 @@ yarn-debug.log*
 yarn-error.log*
 .DS_Store
 mongo_data/
+
+# Local Netlify folder
+.netlify
